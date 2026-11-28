@@ -105,8 +105,3 @@ Pass `0.9^d` directly with weight `1.0`, matching `localVariableDistance`.
 **Scope:** Split by approach — Category 1B's `[0, 1000]` fixes (`sqrt` CDF / `÷ 7.5`) **do not fix 1A**; LSP `double` sort fixes **both 1A and 1B** in LSP clients only; `maximumRelevance = 100000` (+ noise filter) fixes **both 1A and 1B** everywhere.
 - **Pros:** High-precision scaling (`100000` + noise filter, or LSP `double` sorting) solves both 1A and 1B together with one mechanism.
 - **Cons:** Category 1B's square-root CDF or `÷ 7.5` alone **fails** to fix 1A (`FIELD` still moves `< 0.75` pts/hop, `METHOD` `< 0.35` pts/hop); LSP-only `double` sort leaves 1A and 1B collapsed in legacy protocol clients and unit tests; `100000` changes the `[0, 1000]` plugin API.
-
-### Proposal 4: Accept Integer Ties and Rebaseline the 11 Tests
-**Scope:** Fixes neither 1A nor 1B. Leave scoring unchanged and update expectations to alphabetical among `d = 0..2`.
-- **Pros:** Zero code risk.
-- **Cons:** Grandparent / `Object` members frequently sort ahead of direct superclass, mixin, and `this` members whenever their names come earlier alphabetically.
