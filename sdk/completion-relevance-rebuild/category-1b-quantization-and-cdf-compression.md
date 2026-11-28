@@ -128,8 +128,3 @@ Keep a `double` score on `CandidateSuggestion` for `SuggestionCollector` / LSP `
 **Scope:** Fixes **both 1A and 1B** everywhere.
 - **Pros:** `5,555` buckets resolve both 1A (`14–31` pts/hop) and 1B globally while blocking 1-count outliers like `kswitch: 1`.
 - **Cons:** Breaks `[0, 1000]` `Relevance` API/plugin compatibility and requires updating hardcoded `500` / `Relevance.*` constants and numeric assertions.
-
-### Proposal 5: Keep Current Linear CDF + `÷ 18` and Rebaseline Tests
-**Scope:** Fixes neither 1B nor 1A.
-- **Pros:** Zero code change; retains the `< 1.8%` cutoff implicitly.
-- **Cons:** Leaves both 1A ties and 1B sorting regressions (`void` behind `covariant, dynamic`; `set` behind `covariant, dynamic, get, new, operator`; `return` at #10 in `else`; `throw` behind `assert, const, switch`).
