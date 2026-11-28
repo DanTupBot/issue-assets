@@ -56,7 +56,3 @@ Include `suggestion.matcherScore` (or a `startsWithPrefix` feature) in `Relevanc
 Keep `part of '^';` from matching mid-word prefixes like `f` (e.g., matching only on leading `'part'`).
 - **Pros:** Eliminates an unintuitive match when typing `final`.
 - **Cons:** Changes the suggestion set (breaking assertions that expect `part of '^';`) and prevents `po -> part of` fuzzy completion.
-
-### Proposal 4: Accept and Rebaseline the 2 Tests
-- **Pros:** Zero code change; LSP clients already rank prefix match `final` ahead of `part of`.
-- **Cons:** Leaves `part` and `part of` artificially inflated above `final` at the beginning of a file and in legacy protocol clients.
