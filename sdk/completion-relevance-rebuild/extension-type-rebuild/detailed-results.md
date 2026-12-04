@@ -139,23 +139,99 @@
     // After:  final, if, f0 (field), for, false   (own field f0 dropped to #3!)
   }
   ```
-  Also in `Block_statement`, `TOP_LEVEL_VARIABLE` (`0.117..0.139`) rose above `FUNCTION` (`0.098..0.117`), putting bare top-level variables ahead of top-level function calls inside `{ ^ }`.
+- Also in `Block_statement`, `TOP_LEVEL_VARIABLE` (`0.117..0.139`) rose above `FUNCTION` (`0.098..0.117`), putting bare top-level variables ahead of top-level function calls inside `{ ^ }`:
+  ```dart
+  int T0 = 0, m0 = 0;
+  void F0() {}
+  void f() { ^ }
+  // Before: A0 (class), F0 (func), T0 (topVar), m0 (topVar)
+  // After:  A0 (class), T0 (topVar), m0 (topVar), F0 (func)
+  ```
+- **Potential fix:** This reflects real training-corpus frequencies (no generator bug). If `if` beating `f0` on `f^` is undesirable, completion ranking would need to boost exact-prefix matches over fuzzy subsequence matches (and/or slightly lower the `keyword` feature weight relative to `elementKind`).
 
 #### Default parameter values shifted toward const and booleans
 - `DefaultFormalParameter_defaultValue`: inv MRR **1.147 → 2.418** (`-26.58` RR, count=58).
-- In modern Dart, default values like `= const Foo()` start with the `const` keyword, so the table generator records leftmost token `const` instead of `CONSTRUCTOR` or `CLASS`. As a result, `CONSTRUCTOR` disappeared from `DefaultFormalParameter_defaultValue` and `CLASS` dropped `(0.719..1.000) → (0.046..0.090)` behind `false`, `const`, `true`, and `ENUM (0.090..0.150)`.
+- In modern Dart, default values like `= const Foo()` start with the `const` keyword, so `_leftMostElement` in `relevance_table_generator.dart` stops at the `const` token and records `'const'` instead of `CONSTRUCTOR` or `CLASS`. As a result, `CONSTRUCTOR` disappeared from `DefaultFormalParameter_defaultValue` and `CLASS` dropped `(0.719..1.000) → (0.046..0.090)` behind `false`, `const`, `true`, and `ENUM (0.090..0.150)`.
+  ```dart
+  class MyConfig {
+    static const defaultConfig = MyConfig();
+    const MyConfig();
+  }
+  enum Mode { a, b }
+  void run({MyConfig config = ^}) {}
+  // Before table weights: CLASS (0.719..1.000), false, const, CONSTRUCTOR (0.199..0.307), true, ENUM (0.031..0.107)
+  // After table weights:  false, const, true, ENUM (0.090..0.150), CLASS (0.046..0.090) — CONSTRUCTOR absent (0.0)
+  ```
+- **Potential fix:** In `relevance_table_generator.dart` (`visitFormalParameterDefaultClause` / `_leftMostElement`), unwrap or ignore redundant leading `const` keywords in implicit-`const` contexts (similar to how `Keyword.NEW` is skipped in `_recordKeywordToken`) so `= const Foo()` records `CONSTRUCTOR` instead of letting `'const'` absorb constructor/class mass.
 
 #### Class group drop and bare class vs constructor ordering
 - `class` group MRR **0.038654 → 0.028865** (count=10,218).
-- Because `InstanceCreationExpression_constructorName` now properly records `CONSTRUCTOR` (CL 584865) and Flutter code passes variables/parameters heavily, `CLASS` dropped across `ArgumentList_constructor_named`, `MapLiteralEntry_value`, `VariableDeclaration_initializer`, and `Block_statement`. When a user types a static qualifier in an `IconData` context (e.g., `TablerIcons.arrows_right` inside a `Map` literal), 14,542 `IconData` constants rank ahead of `TablerIcons` (worst `class` rank: 20,078).
-- Conversely, in `ConditionalExpression` (`a ? T1 : ^`) and `ArgumentList_function_named` (`b0(inc: ^)`), `CLASS` now outranks `CONSTRUCTOR`, putting bare `Type` literals ahead of constructor calls.
+- Because `InstanceCreationExpression_constructorName` now properly records `CONSTRUCTOR` (CL 584865) and Flutter code passes variables/parameters heavily, `CLASS` dropped across `ArgumentList_constructor_named`, `MapLiteralEntry_value` (`0.393..1.000 → 0.147..0.204`), `VariableDeclaration_initializer`, and `Block_statement`. When a user types a static qualifier in an `IconData` context (e.g., `TablerIcons.arrows_right` inside a `Map` literal), ~14.5k `IconData` constants rank ahead of `TablerIcons`:
+  ```dart
+  // finamp-app_finamp/lib/menus/track_menu.dart:315-318
+  const playbackOrderIcons = {
+    FinampPlaybackOrder.linear: ^, // expected: TablerIcons (for TablerIcons.arrows_right)
+  };
+  // Before: CLASS was #1 in MapLiteralEntry_value (0.393..1.000)
+  // After:  CLASS dropped to 0.147..0.204 behind FIELD/PARAMETER/LOCAL_VARIABLE/CONSTRUCTOR
+  //         (worst class rank here: 20,078 behind IconData static constants matching contextType)
+  ```
+- Conversely, in `ConditionalExpression` (`CLASS 0.342..0.437` vs `CONSTRUCTOR 0.178..0.255`) and `ArgumentList_function_named` (`CLASS 0.077..0.095` vs `CONSTRUCTOR 0.018..0.031`), `CLASS` now outranks `CONSTRUCTOR`, putting bare `Type` literals ahead of constructor calls:
+  ```dart
+  // ConditionalExpression (local_reference_test.dart)
+  return a ? T1 : ^
+  // Before: f0 (localVar), A0() (ctor), C0() (ctor), A0 (class), C0 (class), ...
+  // After:  f0 (localVar), A0 (class), C0 (class), A0() (ctor), C0() (ctor), ...
+
+  // ArgumentList_function_named (local_reference_test.dart)
+  b0(inc: ^);
+  // Before: b1 (func), A0() (ctor), B0() (ctor), A0 (class), B0 (class), ...
+  // After:  b1 (func), A0 (class), B0 (class), A0() (ctor), B0() (ctor), ...
+  ```
+- **Potential fix:** The `MapLiteralEntry_value` / `ArgumentList_constructor_named` `CLASS` drop is mostly intentional (2020 tables inflated `CLASS` by miscounting constructors as `CLASS`), though `TablerIcons` suffers because static-member container classes don't receive a `contextType` boost. For `ConditionalExpression` / `ArgumentList_function_named`, `CLASS` beats `CONSTRUCTOR` largely because explicit `const Foo()` records `'const'` instead of `CONSTRUCTOR` while static accesses (`Colors.red`) record `CLASS` — recording `CONSTRUCTOR` for `const Foo()` (or distinguishing static-qualifier `CLASS` usages from bare `Type` literals) would restore `CONSTRUCTOR > CLASS`.
 
 #### Keyword UX regressions in golden tests
-- **`covariant` / `dynamic` beat `void` in parameter lists:** In `class A { foo(v^ Function(){}) {} }`, `covariant` now beats `void` (`f(^)` and `foo(^)` also put `covariant, dynamic` ahead of `void`).
-- **`this` plummeted across method blocks & expressions:** Likely reflecting `unnecessary_this` in modern Dart training repos, `this` drops from #8–#10 to #19–#35 in method blocks and to dead last (#7) in `return ^` and `if (^)`.
-- **`await` demoted in `async => ^`:** In `class A { foo() async => ^ }`, `const` and `switch` jump to #1–#2, pushing `await` from #4 to #6.
-- **`return` dropped in `else ^`:** In `if (true) {} else ^`, `return` fell from #2 to #11 behind `assert, const, do, dynamic, false, final, for, late, null`.
-- **Other small drops & newly missing tables:** `local function` MRR dipped `0.3498 → 0.3362` (n=384, MRR@5 virtually unchanged `0.3041 → 0.3030`), `ForElement_body` dropped `5.453 → 20.166` (tiny sample n=7), and 2 rare tables became missing (`AssertStatement_message`, `PrefixExpression_--_operand`) because the modern corpus lacked enough occurrences (0–few hits) to retain entries.
+- **`covariant` / `dynamic` beat `void` in parameter lists:**
+  ```dart
+  class A {
+    foo(v^ Function(){}) {}
+  }
+  // Before: void, covariant
+  // After:  covariant, void   (also in f(^) and foo(^): covariant, dynamic beat void)
+  ```
+  **Potential fix:** In `defaultKeywordRelevance['FormalParameterList_parameter']`, `void` (`0.009..0.014` → `500.78`) actually **still outranks** `dynamic` (`0.003..0.006` → `500.33`) and `covariant` (`0.001..0.002` → `500.11`) in LSP (`PreciseRelevance`). It only flipped in golden tests because `void` fell below `0.018` (`< 501`), so legacy `int` truncation collapses all three to `500` and `completion_printer.dart` tie-breaks alphabetically. Completing the existing `TODO(dantup)` in `completion_printer.dart:47` (sort tests by `PreciseRelevance` instead of truncated `int`) fixes this immediately.
+- **`this` plummeted across method blocks & expressions:**
+  ```dart
+  class A {
+    foo() {
+      return ^
+    }
+  }
+  // Before: true, null, false, this, const, super, switch
+  // After:  null, false, true, const, super, switch, this
+  ```
+  In method blocks (`Block_statement`), `this` also dropped from #8–#10 to #19–#35 (`0.041..0.050 → 0.003..0.004`), and to dead last (#7) in `if (^)`.
+  **Potential fix:** Mostly reflects modern Dart style (`unnecessary_this` lint), so `this` genuinely appears rarely in the training corpus; however, migrating `completion_printer.dart` off truncated `int` relevance stops `this` (`500.22`) from falling alphabetically behind zero-probability keywords (`do`, `dynamic`, `late`) in `Block_statement`.
+- **`await` demoted in `async => ^`:**
+  ```dart
+  class A {
+    foo() async => ^;
+  }
+  // Before: null, false, this, await, const, super, switch, true
+  // After:  const, switch, null, this, true, await, false, super
+  ```
+  `const` (`0.008 → 0.127`) and `switch` (`0 → 0.062`) jumped to #1–#2 while `await` remained tiny (`0.004 → 0.006`), because `visitExpressionFunctionBody` pools sync and `async` arrow bodies into one `ExpressionFunctionBody_expression` location, diluting `await` across all sync `=>` functions.
+  **Potential fix:** Split `ExpressionFunctionBody_expression` into sync vs. `async` locations in `relevance_table_generator.dart` (or boost `await` when completing inside an `async` body).
+- **`return` dropped in `else ^`:**
+  ```dart
+  void f() {
+    if (true) {} else ^
+  }
+  // Before: if, return, assert, const, do, dynamic, false, final, for, late, null, switch, throw, ...
+  // After:  if, assert, const, do, dynamic, false, final, for, late, null, return, switch, throw, ...
+  ```
+  **Potential fix:** Same legacy `int`-truncation artifact as `covariant` vs `void` — `curly_braces_in_flow_control_structures` made unbraced `else return` rarer (`IfStatement_elseStatement['return']`: `0.095..0.145 → 0.006..0.011`, i.e., `500.61`), which truncates to `500` and sorts alphabetically behind `0.0`-probability keywords (`assert..null`) in legacy tests. In LSP (`PreciseRelevance`), `return` (`500.61`) is already still #2 right behind `if`; fixing `completion_printer.dart:47` resolves the golden test regression.
+- **Other small drops & newly missing tables:** `local function` MRR dipped `0.3498 → 0.3362` (n=384, MRR@5 virtually unchanged `0.3041 → 0.3030`), `ForElement_body` dropped `5.453 → 20.166` (tiny sample n=7), and 2 rare tables became missing (`AssertStatement_message`, `PrefixExpression_--_operand`) because `GeneratedRelevanceTables.defaultMinimumSampleCount = 25` intentionally omits sparse locations rather than emitting noisy tables.
 
 ---
 
