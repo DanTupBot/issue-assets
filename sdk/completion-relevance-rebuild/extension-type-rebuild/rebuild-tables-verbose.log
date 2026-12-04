@@ -1,0 +1,60 @@
+Analyzing root: "/home/ubuntu/completion_metrics/third_party/training"
+File /home/ubuntu/completion_metrics/third_party/training/bostrot_wslmanager/test/layer_processor_test.dart skipped due to errors:
+  /home/ubuntu/completion_metrics/third_party/training/bostrot_wslmanager/test/layer_processor_test.dart(94..117): Target of URI doesn't exist: 'package:test/test.dart'.
+  /home/ubuntu/completion_metrics/third_party/training/bostrot_wslmanager/test/layer_processor_test.dart(258..262): Undefined name 'setUp'.
+  /home/ubuntu/completion_metrics/third_party/training/bostrot_wslmanager/test/layer_processor_test.dart(395..402): Undefined name 'tearDown'.
+  /home/ubuntu/completion_metrics/third_party/training/bostrot_wslmanager/test/layer_processor_test.dart(1919..1922): Undefined name 'test'.
+  /home/ubuntu/completion_metrics/third_party/training/bostrot_wslmanager/test/layer_processor_test.dart(2671..2676): Undefined name 'expect'.
+  /home/ubuntu/completion_metrics/third_party/training/bostrot_wslmanager/test/layer_processor_test.dart(2714..2719): Undefined name 'expect'.
+  /home/ubuntu/completion_metrics/third_party/training/bostrot_wslmanager/test/layer_processor_test.dart(2756..2759): Undefined name 'test'.
+  /home/ubuntu/completion_metrics/third_party/training/bostrot_wslmanager/test/layer_processor_test.dart(3239..3244): Undefined name 'expect'.
+  /home/ubuntu/completion_metrics/third_party/training/bostrot_wslmanager/test/layer_processor_test.dart(3281..3286): Undefined name 'expect'.
+  /home/ubuntu/completion_metrics/third_party/training/bostrot_wslmanager/test/layer_processor_test.dart(3329..3332): Undefined name 'test'.
+  /home/ubuntu/completion_metrics/third_party/training/bostrot_wslmanager/test/layer_processor_test.dart(3849..3854): Undefined name 'expect'.
+  /home/ubuntu/completion_metrics/third_party/training/bostrot_wslmanager/test/layer_processor_test.dart(3888..3894): Undefined name 'isFalse'.
+  /home/ubuntu/completion_metrics/third_party/training/bostrot_wslmanager/test/layer_processor_test.dart(3902..3907): Undefined name 'expect'.
+  /home/ubuntu/completion_metrics/third_party/training/bostrot_wslmanager/test/layer_processor_test.dart(3945..3948): Undefined name 'test'.
+  /home/ubuntu/completion_metrics/third_party/training/bostrot_wslmanager/test/layer_processor_test.dart(4448..4453): Undefined name 'expect'.
+  /home/ubuntu/completion_metrics/third_party/training/bostrot_wslmanager/test/layer_processor_test.dart(4463..4471): Undefined name 'hasLength'.
+  /home/ubuntu/completion_metrics/third_party/training/bostrot_wslmanager/test/layer_processor_test.dart(4482..4487): Undefined name 'expect'.
+  /home/ubuntu/completion_metrics/third_party/training/bostrot_wslmanager/test/layer_processor_test.dart(4527..4532): Undefined name 'expect'.
+  /home/ubuntu/completion_metrics/third_party/training/bostrot_wslmanager/test/layer_processor_test.dart(4577..4580): Undefined name 'test'.
+  /home/ubuntu/completion_metrics/third_party/training/bostrot_wslmanager/test/layer_processor_test.dart(5082..5087): Undefined name 'expect'.
+  /home/ubuntu/completion_metrics/third_party/training/bostrot_wslmanager/test/layer_processor_test.dart(5097..5105): Undefined name 'hasLength'.
+  /home/ubuntu/completion_metrics/third_party/training/bostrot_wslmanager/test/layer_processor_test.dart(5116..5121): Undefined name 'expect'.
+  /home/ubuntu/completion_metrics/third_party/training/bostrot_wslmanager/test/layer_processor_test.dart(5160..5163): Undefined name 'test'.
+  /home/ubuntu/completion_metrics/third_party/training/bostrot_wslmanager/test/layer_processor_test.dart(5713..5718): Undefined name 'expect'.
+  /home/ubuntu/completion_metrics/third_party/training/bostrot_wslmanager/test/layer_processor_test.dart(5728..5736): Undefined name 'hasLength'.
+  /home/ubuntu/completion_metrics/third_party/training/bostrot_wslmanager/test/layer_processor_test.dart(5747..5752): Undefined name 'expect'.
+  /home/ubuntu/completion_metrics/third_party/training/bostrot_wslmanager/test/layer_processor_test.dart(5787..5792): Undefined name 'expect'.
+  /home/ubuntu/completion_metrics/third_party/training/bostrot_wslmanager/test/layer_processor_test.dart(5828..5834): Undefined name 'isFalse'.
+  /home/ubuntu/completion_metrics/third_party/training/bostrot_wslmanager/test/layer_processor_test.dart(5842..5847): Undefined name 'expect'.
+  /home/ubuntu/completion_metrics/third_party/training/bostrot_wslmanager/test/layer_processor_test.dart(5887..5893): Undefined name 'isFalse'.
+  /home/ubuntu/completion_metrics/third_party/training/bostrot_wslmanager/test/layer_processor_test.dart(5906..5909): Undefined name 'test'.
+  /home/ubuntu/completion_metrics/third_party/training/bostrot_wslmanager/test/layer_processor_test.dart(6527..6532): Undefined name 'expect'.
+  /home/ubuntu/completion_metrics/third_party/training/bostrot_wslmanager/test/layer_processor_test.dart(6573..6578): Undefined name 'isTrue'.
+  /home/ubuntu/completion_metrics/third_party/training/bostrot_wslmanager/test/layer_processor_test.dart(6586..6591): Undefined name 'expect'.
+  /home/ubuntu/completion_metrics/third_party/training/bostrot_wslmanager/test/layer_processor_test.dart(6629..6634): Undefined name 'expect'.
+  /home/ubuntu/completion_metrics/third_party/training/bostrot_wslmanager/test/layer_processor_test.dart(6673..6679): Undefined name 'isFalse'.
+  /home/ubuntu/completion_metrics/third_party/training/bostrot_wslmanager/test/layer_processor_test.dart(6687..6692): Undefined name 'expect'.
+  /home/ubuntu/completion_metrics/third_party/training/bostrot_wslmanager/test/layer_processor_test.dart(6734..6740): Undefined name 'isFalse'.
+  /home/ubuntu/completion_metrics/third_party/training/bostrot_wslmanager/test/layer_processor_test.dart(6753..6756): Undefined name 'test'.
+  /home/ubuntu/completion_metrics/third_party/training/bostrot_wslmanager/test/layer_processor_test.dart(7259..7264): Undefined name 'expect'.
+  /home/ubuntu/completion_metrics/third_party/training/bostrot_wslmanager/test/layer_processor_test.dart(7276..7283): Undefined name 'contains'.
+  /home/ubuntu/completion_metrics/third_party/training/bostrot_wslmanager/test/layer_processor_test.dart(7313..7318): Undefined name 'expect'.
+  /home/ubuntu/completion_metrics/third_party/training/bostrot_wslmanager/test/layer_processor_test.dart(7330..7337): Undefined name 'contains'.
+  /home/ubuntu/completion_metrics/third_party/training/bostrot_wslmanager/test/layer_processor_test.dart(7370..7375): Undefined name 'expect'.
+  /home/ubuntu/completion_metrics/third_party/training/bostrot_wslmanager/test/layer_processor_test.dart(7387..7394): Undefined name 'contains'.
+  /home/ubuntu/completion_metrics/third_party/training/bostrot_wslmanager/test/layer_processor_test.dart(7427..7432): Undefined name 'expect'.
+  /home/ubuntu/completion_metrics/third_party/training/bostrot_wslmanager/test/layer_processor_test.dart(7444..7451): Undefined name 'contains'.
+  /home/ubuntu/completion_metrics/third_party/training/bostrot_wslmanager/test/layer_processor_test.dart(7480..7485): Undefined name 'expect'.
+  /home/ubuntu/completion_metrics/third_party/training/bostrot_wslmanager/test/layer_processor_test.dart(7497..7504): Undefined name 'contains'.
+  /home/ubuntu/completion_metrics/third_party/training/bostrot_wslmanager/test/layer_processor_test.dart(7536..7541): Undefined name 'expect'.
+  /home/ubuntu/completion_metrics/third_party/training/bostrot_wslmanager/test/layer_processor_test.dart(7553..7560): Undefined name 'contains'.
+
+File /home/ubuntu/completion_metrics/third_party/training/flutter_samples/add_to_app/ios_content_resizing/ios_content_resizing/flutter_module/test/widget_test.dart skipped due to errors:
+  /home/ubuntu/completion_metrics/third_party/training/flutter_samples/add_to_app/ios_content_resizing/ios_content_resizing/flutter_module/test/widget_test.dart(393..404): Classes and mixins can only implement other classes and mixins.
+  /home/ubuntu/completion_metrics/third_party/training/flutter_samples/add_to_app/ios_content_resizing/ios_content_resizing/flutter_module/test/widget_test.dart(739..750): The name 'CounterModel' isn't a type, so it can't be used as a type argument.
+  /home/ubuntu/completion_metrics/third_party/training/flutter_samples/add_to_app/ios_content_resizing/ios_content_resizing/flutter_module/test/widget_test.dart(820..827): The name 'Contents' isn't a class.
+
+Tables generated in 0:07:42.555000
